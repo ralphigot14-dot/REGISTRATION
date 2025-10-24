@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form - Ralph Tristhan B. Igot</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #0b132b;
+    color: #e0e1dd;
+    margin: 0;
+  }
+  header {
+    background: linear-gradient(90deg, #1c2541, #3a506b);
+    text-align: center;
+    padding: 25px;
+    color: #fff;
+  }
+  section {
+    max-width: 800px;
+    margin: 30px auto;
+    background: #1c2541;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+  }
+  h1, h2 { margin: 0; }
+  h2 {
+    color: #00b4d8;
+    border-bottom: 2px solid #00b4d8;
+    padding-bottom: 5px;
+    text-align: center;
+  }
+  label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 8px;
+    background: #3a506b;
+    color: white;
+  }
+  button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #00b4d8;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: #0077b6; }
+  .popup {
+    display: none;
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: #1c2541;
+    color: #e0e1dd;
+    padding: 25px 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+  .popup button {
+    margin-top: 10px;
+    background: #00b4d8;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+  }
+  footer {
+    text-align: center;
+    color: #adb5bd;
+    font-size: 0.9em;
+    padding: 15px;
+    background: #1c2541;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>REGISTRATION FORM</h1>
+</header>
+
+<section>
+  <h2>Student Registration</h2>
+  <form id="regForm">
+    <label>Full Name:</label>
+    <input type="text" id="fullname" placeholder="Enter your complete name" required>
+
+    <label>Student ID:</label>
+    <input type="text" id="studentid" placeholder="Enter your student ID" required>
+
+    <label>Course & Year:</label>
+    <input type="text" id="course" placeholder="e.g. BSIT - 2nd Year" required>
+
+    <label>Email:</label>
+    <input type="email" id="email" placeholder="example@gmail.com" required>
+
+    <label>Contact Number:</label>
+    <input type="tel" id="contact" placeholder="e.g. 09123456789" required>
+
+    <label>Short Description:</label>
+    <textarea rows="3" placeholder="Briefly describe your activity or topic..." required></textarea>
+
+    <button type="submit">Submit Registration</button>
+  </form>
+</section>
+
+<footer>
+  <p>Submitted to: <strong>QM. Edicto</strong> | Created by <strong>Ralph Tristhan B. Igot</strong></p>
+</footer>
+
+<div class="popup" id="popup">
+  <h3>✅ Registration Successful!</h3>
+  <p>Your form has been submitted successfully. Thank you!</p>
+  <button onclick="closePopup()">OK</button>
+</div>
+
+<script>
+  const form = document.getElementById('regForm');
+  const popup = document.getElementById('popup');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    popup.style.display = 'block';
+    form.reset();
+  });
+
+  function closePopup() {
+    popup.style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
